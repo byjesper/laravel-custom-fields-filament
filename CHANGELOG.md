@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Allow `byjesper/laravel-custom-fields` 3.x alongside 2.x. Its breaking change
+  is the `CustomFieldSyncService::syncToIndex()` signature, which this package
+  does not call, so no code changes are needed.
 - `composer test` no longer runs the unit suite twice. `test:unit` and
   `test:parallel` select exactly the same tests — the only difference is serial
   vs. 3 processes — and both were in the `test` chain, so every run (and every
