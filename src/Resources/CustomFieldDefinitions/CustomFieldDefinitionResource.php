@@ -4,16 +4,19 @@ namespace ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions;
 
 use BackedEnum;
 use ByJesper\LaravelCustomFields\Services\ContextResolver;
+use ByJesper\LaravelCustomFieldsFilament\CustomFieldsPlugin;
 use ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions\Pages\CreateCustomFieldDefinition;
 use ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions\Pages\EditCustomFieldDefinition;
 use ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions\Pages\ListCustomFieldDefinitions;
 use ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions\Schemas\CustomFieldDefinitionForm;
 use ByJesper\LaravelCustomFieldsFilament\Resources\CustomFieldDefinitions\Tables\CustomFieldDefinitionsTable;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class CustomFieldDefinitionResource extends Resource
 {
@@ -32,9 +35,34 @@ class CustomFieldDefinitionResource extends Resource
     }
 
     #[\Override]
-    public static function getNavigationGroup(): string
+    public static function getNavigationGroup(): string|UnitEnum|null
     {
+        $group = static::getPlugin()?->getNavigationGroup();
+
+        if ($group !== null) {
+            return $group;
+        }
+
         return __('Settings');
+    }
+
+    #[\Override]
+    public static function getNavigationSort(): ?int
+    {
+        return static::getPlugin()?->getNavigationSort();
+    }
+
+    protected static function getPlugin(): ?CustomFieldsPlugin
+    {
+        $panel = Filament::getCurrentPanel();
+
+        if (! $panel?->hasPlugin('custom-fields')) {
+            return null;
+        }
+
+        $plugin = $panel->getPlugin('custom-fields');
+
+        return $plugin instanceof CustomFieldsPlugin ? $plugin : null;
     }
 
     #[\Override]
