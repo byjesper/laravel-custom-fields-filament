@@ -6,6 +6,7 @@ use ByJesper\LaravelCustomFields\CustomFieldsServiceProvider;
 use ByJesper\LaravelCustomFieldsFilament\CustomFieldsFilamentServiceProvider;
 use ByJesper\LaravelCustomFieldsFilament\Tests\Fixtures\Contact;
 use ByJesper\LaravelCustomFieldsFilament\Tests\Fixtures\Organization;
+use Filament\FilamentManager;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,8 @@ class TestCase extends Orchestra
 
     protected function defineEnvironment($app): void
     {
+        $app->instance('filament', new FilamentManager);
+
         $app['config']->set('app.timezone', 'UTC');
         $app['config']->set('database.default', 'sqlite');
         $app['config']->set('database.connections.sqlite', [

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-11-30
+
+### Added
+
+- Panels can now choose where the Custom Fields page appears with
+  `CustomFieldsPlugin::make()->navigationGroup(...)->navigationSort(...)`.
+  Both options accept values or closures, and existing panels keep the
+  **Settings** group and their current ordering
+  ([#24](https://github.com/byjesper/laravel-custom-fields-filament/issues/24)).
+
 ## [2.1.0] - 2026-11-28
 
 ### Changed

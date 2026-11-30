@@ -64,6 +64,29 @@ public function panel(Panel $panel): Panel
 This registers `CustomFieldDefinitionResource` in the panel — admins can now
 manage definitions at `/admin/custom-field-definitions`.
 
+### Navigation group and sort
+
+The page is listed under **Settings** by default. Choose another group, or
+order it within one, from the plugin:
+
+```php
+CustomFieldsPlugin::make()
+    ->navigationGroup('Settings')
+    ->navigationSort(2),
+```
+
+Both options accept a `Closure`, evaluated when the navigation is built, and
+`navigationGroup()` also accepts a `UnitEnum`:
+
+```php
+CustomFieldsPlugin::make()
+    ->navigationGroup(fn (): string => __('Settings'))
+    ->navigationSort(fn (CustomFieldsPlugin $plugin): int => 2),
+```
+
+Passing `null` resets the option to its default: the **Settings** group and no
+explicit sort.
+
 ## Editing custom fields on your own resources
 
 Inside any Filament resource form, drop in the generated schema for that
